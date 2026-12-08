@@ -1,0 +1,34 @@
+info:
+  name: Первый тест
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: https://api.ipify.org/?format=json
+  params:
+    - name: format
+      value: json
+      type: query
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("статус ответа 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("Ответ содержит нужное поле", function() {
+          const data = res.getBody();
+          expect(data).to.be.an('object');
+          expect(data).to.have.property('ip'); // замените на ваше поле
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
