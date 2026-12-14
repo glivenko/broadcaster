@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"log"
 	"net"
+	"os"
 	"os/signal"
 	"sync"
 	"syscall"
@@ -140,6 +141,10 @@ func (a *App) Run(ctx context.Context) error {
 }
 
 func main() {
+	if _, err := LoadConfig(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+	}
+	fmt.Println("STASRTED")
 	// Слушаем SIGINT (Ctrl+C) и SIGTERM (Docker/K8s)
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
